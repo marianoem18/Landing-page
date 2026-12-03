@@ -2,14 +2,9 @@ import { useEffect, useState, type MouseEvent } from 'react';
 import { AnimatePresence, m, useMotionValueEvent, useScroll } from 'framer-motion';
 import { useLenis } from 'lenis/react';
 import { ListIcon, XIcon, ArrowUpRightIcon } from '@phosphor-icons/react';
+import { contactLink, navLinks } from '../data/content';
 import { easeOutExpo, softSpring } from '../lib/motion';
 import Monogram from './ui/Monogram';
-
-const links = [
-  { id: 'proyectos', label: 'Proyectos' },
-  { id: 'servicios', label: 'Servicios' },
-  { id: 'faq', label: 'Preguntas' },
-];
 
 function useActiveSection(ids: string[]) {
   const [active, setActive] = useState<string | null>(null);
@@ -35,7 +30,7 @@ function useActiveSection(ids: string[]) {
   return active;
 }
 
-const sectionIds = [...links.map((l) => l.id), 'contacto'];
+const sectionIds = [...navLinks.map((l) => l.id), contactLink.id];
 
 export default function Nav() {
   const [compact, setCompact] = useState(false);
@@ -104,7 +99,7 @@ export default function Nav() {
           <span className="hidden md:block w-px h-5 bg-border mx-1" aria-hidden="true" />
 
           <ul className="hidden md:flex items-center">
-            {links.map((l) => {
+            {navLinks.map((l) => {
               const isActive = active === l.id;
               return (
                 <li key={l.id} className="relative">
@@ -133,7 +128,7 @@ export default function Nav() {
             href="#contacto"
             className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-accent text-bg text-sm font-medium pl-4 pr-3 py-2 ml-1 hover:bg-accent-strong transition-[background-color,transform] active:scale-[0.97]"
           >
-            Escríbeme
+            Escribime
             <ArrowUpRightIcon size={14} weight="bold" />
           </a>
 
@@ -166,7 +161,7 @@ export default function Nav() {
               animate="show"
               variants={{ hidden: {}, show: { transition: { staggerChildren: 0.06, delayChildren: 0.15 } } }}
             >
-              {[...links, { id: 'contacto', label: 'Contacto' }].map((l, i) => (
+              {[...navLinks, contactLink].map((l, i) => (
                 <li key={l.id} className="overflow-hidden border-b border-border-soft">
                   <m.a
                     href={`#${l.id}`}
@@ -188,7 +183,7 @@ export default function Nav() {
               animate={{ opacity: 1, y: 0, transition: { delay: 0.45, duration: 0.6, ease: easeOutExpo } }}
               className="inline-flex items-center justify-center gap-2 rounded-full bg-accent text-bg font-medium py-4 active:scale-[0.98] transition-transform"
             >
-              Escríbeme
+              Escribime
               <ArrowUpRightIcon size={16} weight="bold" />
             </m.a>
           </m.div>

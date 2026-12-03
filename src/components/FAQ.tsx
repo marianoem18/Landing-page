@@ -3,19 +3,24 @@ import { AnimatePresence, m } from 'framer-motion';
 import { PlusIcon } from '@phosphor-icons/react';
 import { faqs } from '../data/content';
 import { easeOutExpo, softSpring } from '../lib/motion';
+import Reveal from './Reveal';
+import Eyebrow from './ui/Eyebrow';
 import LineReveal from './ui/LineReveal';
 
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="relative py-24 sm:py-32 border-t border-border">
+    <section id="faq" className="relative pt-24 sm:pt-32 pb-12 sm:pb-16">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-12 lg:gap-20">
         <div>
           <div className="lg:sticky lg:top-32">
+            <Reveal>
+              <Eyebrow index="03" label="Preguntas" />
+            </Reveal>
             <LineReveal
               text="Lo que más me preguntan"
-              className="font-display font-semibold text-[2rem] sm:text-5xl leading-[1.05] tracking-display max-w-[14ch]"
+              className="mt-5 font-display font-semibold text-[2rem] sm:text-5xl leading-[1.05] tracking-display max-w-[14ch]"
             />
             <p className="mt-5 text-text-muted leading-relaxed max-w-[36ch]">
               ¿Tenés otra duda?{' '}

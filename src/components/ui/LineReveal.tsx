@@ -4,6 +4,7 @@ import { easeOutExpo, staggerParent } from '../../lib/motion';
 const tags = { h1: m.h1, h2: m.h2, p: m.p };
 
 type LineRevealProps = {
+  /** A line break (`\n`) forces a new line; each line still wraps on its own. */
   text: string;
   as?: keyof typeof tags;
   className?: string;
@@ -21,6 +22,19 @@ const word = {
 
 const wordMask = 'inline-block overflow-hidden align-bottom pb-[0.12em] -mb-[0.12em]';
 
+type Word = { text: string; index: number };
+
+/** Splits the text into lines of words, numbering the words across lines. */
+function toLines(text: string): Word[][] {
+  let index = 0;
+  return text.split('\n').map((line) =>
+    line
+      .split(' ')
+      .filter(Boolean)
+      .map((w) => ({ text: w, index: index++ })),
+  );
+}
+
 export default function LineReveal({
   text,
   as = 'h2',
@@ -30,24 +44,41 @@ export default function LineReveal({
   immediate = false,
   dimFrom,
 }: LineRevealProps) {
-  const words = text.split(' ');
+  const lines = toLines(text);
+  const multiline = lines.length > 1;
+  const label = text.replaceAll('\n', ' ');
   const tone = (i: number) => (dimFrom !== undefined && i >= dimFrom ? 'text-text-muted' : '');
+
+  const content = lines.map((line, lineIndex) => (
+    <span key={lineIndex} aria-hidden="true" className={multiline ? 'block' : undefined}>
+      {line.map((w, i) => (
+        <span key={w.index}>
+          <span className={wordMask}>
+            {immediate ? (
+              <span
+                className={`inline-block word-rise ${tone(w.index)}`}
+                style={{ animationDelay: `${delay + w.index * stagger}s` }}
+              >
+                {w.text}
+              </span>
+            ) : (
+              <m.span className={`inline-block ${tone(w.index)}`} variants={word}>
+                {w.text}
+              </m.span>
+            )}
+          </span>
+          {i < line.length - 1 && ' '}
+        </span>
+      ))}
+    </span>
+  ));
 
   if (immediate) {
     const Tag = as;
     return (
       <Tag className={className}>
-        <span className="sr-only">{text}</span>
-        {words.map((w, i) => (
-          <span key={`${w}-${i}`} aria-hidden="true">
-            <span className={wordMask}>
-              <span className={`inline-block word-rise ${tone(i)}`} style={{ animationDelay: `${delay + i * stagger}s` }}>
-                {w}
-              </span>
-            </span>
-            {i < words.length - 1 && ' '}
-          </span>
-        ))}
+        <span className="sr-only">{label}</span>
+        {content}
       </Tag>
     );
   }
@@ -62,17 +93,8 @@ export default function LineReveal({
       viewport={{ once: true, margin: '-80px' }}
       variants={staggerParent(stagger, delay)}
     >
-      <span className="sr-only">{text}</span>
-      {words.map((w, i) => (
-        <span key={`${w}-${i}`} aria-hidden="true">
-          <span className={wordMask}>
-            <m.span className={`inline-block ${tone(i)}`} variants={word}>
-              {w}
-            </m.span>
-          </span>
-          {i < words.length - 1 && ' '}
-        </span>
-      ))}
+      <span className="sr-only">{label}</span>
+      {content}
     </Tag>
   );
 }
