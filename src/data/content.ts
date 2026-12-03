@@ -1,4 +1,33 @@
+import type { Icon } from '@phosphor-icons/react';
+import {
+  BrowserIcon,
+  LightningIcon,
+  PlugsConnectedIcon,
+  SparkleIcon,
+  SquaresFourIcon,
+} from '@phosphor-icons/react';
+
+export type NavLink = { id: string; label: string };
+
+export const navLinks: NavLink[] = [
+  { id: 'proyectos', label: 'Proyectos' },
+  { id: 'servicios', label: 'Servicios' },
+  { id: 'faq', label: 'Preguntas' },
+];
+
+export const contactLink: NavLink = { id: 'contacto', label: 'Contacto' };
+
+/** What a system covers; rotates under the hero headline. */
+export const heroModules: string[] = [
+  'Agenda de turnos',
+  'Ventas y caja',
+  'Reportes',
+  'Stock',
+  'Clientes',
+];
+
 export type ServiceGroup = {
+  icon: Icon;
   title: string;
   description: string;
   items: string[];
@@ -6,26 +35,31 @@ export type ServiceGroup = {
 
 export const serviceGroups: ServiceGroup[] = [
   {
-    title: 'Automatización de procesos',
-    description: 'Conecto tus herramientas para que el trabajo repetitivo se resuelva solo.',
-    items: ['WhatsApp', 'Emails', 'Google Sheets', 'Formularios', 'Reportes', 'Integraciones'],
-  },
-  {
-    title: 'Inteligencia Artificial',
-    description: 'Asistentes que atienden, responden y acompañan a tu equipo en tiempo real.',
-    items: ['Chatbots IA', 'Agentes IA', 'Atención automática', 'IA para empleados', 'Automatización inteligente'],
-  },
-  {
-    title: 'Desarrollo web',
-    description: 'Sitios rápidos y sistemas a medida que representan bien a tu negocio.',
-    items: ['Landing pages', 'Sitios institucionales', 'Tiendas online', 'Sistemas web', 'Sistemas personalizados'],
-  },
-  {
+    icon: SquaresFourIcon,
     title: 'Sistemas y paneles',
     description: 'Gestioná stock, ventas y clientes desde un solo lugar, sin vueltas.',
     items: ['Stock', 'Ventas', 'Clientes', 'Turnos', 'Inventario', 'Paneles administrativos'],
   },
   {
+    icon: LightningIcon,
+    title: 'Automatización de procesos',
+    description: 'Conecto tus herramientas para que el trabajo repetitivo se resuelva solo.',
+    items: ['WhatsApp', 'Emails', 'Google Sheets', 'Formularios', 'Reportes', 'Integraciones'],
+  },
+  {
+    icon: SparkleIcon,
+    title: 'Inteligencia Artificial',
+    description: 'Asistentes que atienden, responden y acompañan a tu equipo en tiempo real.',
+    items: ['Chatbots IA', 'Agentes IA', 'Atención automática', 'IA para empleados', 'Automatización inteligente'],
+  },
+  {
+    icon: BrowserIcon,
+    title: 'Desarrollo web',
+    description: 'Sitios rápidos y sistemas a medida que representan bien a tu negocio.',
+    items: ['Landing pages', 'Sitios institucionales', 'Tiendas online', 'Sistemas web', 'Sistemas personalizados'],
+  },
+  {
+    icon: PlugsConnectedIcon,
     title: 'Integraciones',
     description: 'Todo tu ecosistema digital hablando entre sí, sin cargar datos a mano.',
     items: ['WhatsApp', 'Telegram', 'Gmail', 'Google Calendar', 'Mercado Pago', 'Stripe', 'Agenda de clientes', 'Sistemas existentes'],
