@@ -92,6 +92,7 @@ export const clients: string[] = [
   'Sector B Barbería',
   'ElectroMecánica',
   'EG Estética y Solarium',
+  'Laly Gym',
 ];
 
 export type FAQItem = { question: string; answer: string };

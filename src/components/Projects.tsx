@@ -191,12 +191,12 @@ export default function Projects() {
         <SectionHeader
           index="01"
           label="Proyectos"
-          title="Esto no son demos: son sistemas vendidos y en uso"
+          title="Sistemas hechos para negocios reales"
           className="lg:grid-cols-[0.9fr_1.1fr] lg:gap-16"
           titleClassName="max-w-[18ch]"
           introClassName="max-w-[52ch] lg:ml-auto"
         >
-          Sistemas de gestión que desarrollé para negocios reales — gimnasios, una barbería, un taller electromecánico y un centro de estética — que hoy se usan todos los días.
+          Sistemas de gestión que hoy se usan todos los días en gimnasios, una barbería, un taller electromecánico y un centro de estética, y plataformas nuevas como Mónaco Eventos, un buscador de salones y proveedores para eventos.
         </SectionHeader>
 
         {/* --block is the height of one project; the sticky frame is offset so it lines up with the first and last. */}
