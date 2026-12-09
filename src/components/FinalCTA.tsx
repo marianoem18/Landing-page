@@ -8,12 +8,14 @@ import {
 } from '@phosphor-icons/react';
 import { CALENDLY_URL, EMAIL, LINKEDIN_URL, WHATSAPP_URL } from '../data/contact';
 import { fadeUp, staggerParent } from '../lib/motion';
+import Reveal from './Reveal';
+import Eyebrow from './ui/Eyebrow';
 import LineReveal from './ui/LineReveal';
 import SpotlightCard from './ui/SpotlightCard';
 
 export default function FinalCTA() {
   return (
-    <section id="contacto" className="relative py-24 sm:py-32">
+    <section id="contacto" className="relative pt-12 sm:pt-16 pb-24 sm:pb-32">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
         <SpotlightCard className="rounded-[2rem] sm:rounded-[2.5rem] border border-border bg-surface overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
           <div
@@ -23,9 +25,12 @@ export default function FinalCTA() {
 
           <div className="relative grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-12 lg:gap-16 items-end px-6 py-14 sm:px-12 sm:py-16 lg:px-16 lg:py-20">
             <div>
+              <Reveal>
+                <Eyebrow index="04" label="Contacto" />
+              </Reveal>
               <LineReveal
                 text="Contame sobre tu negocio y veamos cómo puedo ayudarte"
-                className="font-display font-semibold text-[2.25rem] sm:text-6xl xl:text-[4.25rem] leading-[1.02] tracking-display max-w-[16ch]"
+                className="mt-6 font-display font-semibold text-[2.25rem] sm:text-6xl xl:text-[4.25rem] leading-[1.02] tracking-display max-w-[16ch]"
               />
               <p className="mt-6 text-text-muted leading-relaxed max-w-[46ch]">
                 Escribime directamente o agendá una reunión y te respondo a la brevedad.

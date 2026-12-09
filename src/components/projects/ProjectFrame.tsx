@@ -1,4 +1,4 @@
-import { AnimatePresence, m } from 'framer-motion';
+import { AnimatePresence, m, type Variants } from 'framer-motion';
 import { ArrowsOutIcon } from '@phosphor-icons/react';
 import type { Project } from '../../data/projects';
 import { easeOutExpo, softSpring } from '../../lib/motion';
@@ -6,11 +6,35 @@ import SpotlightCard from '../ui/SpotlightCard';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
+/** What changed: another capture of the same project, or a different project. */
+export type FrameTransition = 'image' | 'project';
+
+const unclipped = 'inset(0% 0% 0% 0%)';
+
+// A new capture wipes in from the bottom; a new project fades in, so the two read differently.
+const screen: Variants = {
+  enter: (transition: FrameTransition) =>
+    transition === 'project'
+      ? { opacity: 0, scale: 1.06, clipPath: unclipped, zIndex: 2 }
+      : { opacity: 1, scale: 1.08, clipPath: 'inset(100% 0% 0% 0%)', zIndex: 2 },
+  show: (transition: FrameTransition) => ({
+    opacity: 1,
+    scale: 1,
+    clipPath: unclipped,
+    zIndex: 2,
+    transition: { duration: transition === 'project' ? 0.6 : 0.9, ease: easeOutExpo },
+  }),
+  exit: { zIndex: 1, opacity: 0.35, transition: { duration: 0.9 } },
+};
+
 type ProjectFrameProps = {
   project: Project;
   projectIndex: number;
   total: number;
   imageIndex: number;
+  transition: FrameTransition;
+  /** Time until the next capture shows on its own, or null while autoplay is paused. */
+  autoplayMs: number | null;
   onSelectImage: (index: number) => void;
   onOpen: () => void;
 };
@@ -20,6 +44,8 @@ export default function ProjectFrame({
   projectIndex,
   total,
   imageIndex,
+  transition,
+  autoplayMs,
   onSelectImage,
   onOpen,
 }: ProjectFrameProps) {
@@ -58,7 +84,7 @@ export default function ProjectFrame({
         aria-label={`Ampliar: ${image.alt}`}
         className="group relative block w-full aspect-[1916/861] overflow-hidden bg-bg cursor-zoom-in"
       >
-        <AnimatePresence initial={false}>
+        <AnimatePresence initial={false} custom={transition}>
           <m.img
             key={image.src}
             src={image.src}
@@ -66,10 +92,11 @@ export default function ProjectFrame({
             loading="lazy"
             decoding="async"
             className="absolute inset-0 w-full h-full object-cover object-top"
-            initial={{ clipPath: 'inset(100% 0% 0% 0%)', scale: 1.08, zIndex: 2 }}
-            animate={{ clipPath: 'inset(0% 0% 0% 0%)', scale: 1, zIndex: 2 }}
-            exit={{ zIndex: 1, opacity: 0.35, transition: { duration: 0.9 } }}
-            transition={{ duration: 0.9, ease: easeOutExpo }}
+            custom={transition}
+            variants={screen}
+            initial="enter"
+            animate="show"
+            exit="exit"
           />
         </AnimatePresence>
         <span className="absolute bottom-4 right-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-bg/80 backdrop-blur border border-white/10 px-3 py-1.5 font-mono text-[11px] text-text opacity-0 translate-y-1 transition-[opacity,translate] duration-300 group-hover:opacity-100 group-hover:translate-y-0">
@@ -105,6 +132,15 @@ export default function ProjectFrame({
                     layoutId="frame-thumb"
                     transition={softSpring}
                     className="absolute inset-0 rounded-md ring-1 ring-inset ring-accent"
+                  />
+                )}
+                {isActive && autoplayMs !== null && (
+                  <m.span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-accent"
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ duration: autoplayMs / 1000, ease: 'linear' }}
                   />
                 )}
               </button>

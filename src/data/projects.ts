@@ -5,6 +5,7 @@ import {
   CarIcon, PackageIcon, ReceiptIcon, FileTextIcon,
   ScissorsIcon, PercentIcon, WhatsappLogoIcon,
   CalendarDotsIcon, UserListIcon, TagIcon, GlobeSimpleIcon,
+  MagnifyingGlassIcon, ArrowsLeftRightIcon, CalendarCheckIcon, StorefrontIcon,
 } from '@phosphor-icons/react';
 import demoAlpha from '../assets/demo-alpha.webp';
 import demoAlpha1 from '../assets/demo-alpha1.webp';
@@ -19,6 +20,10 @@ import sectorb3 from '../assets/sectorb3.webp';
 import egAgenda from '../assets/agenda-estetica.webp';
 import egCaja from '../assets/caja-estetica.webp';
 import egLogin from '../assets/eg-estetica.webp';
+import monacoHome from '../assets/monaco-home.webp';
+import monacoSalones from '../assets/monaco-salones.webp';
+import monacoSalon from '../assets/monaco-salon.webp';
+import monacoPanel from '../assets/monaco-panel.webp';
 
 export type Highlight = { icon: Icon; text: string };
 
@@ -178,5 +183,41 @@ export const projects: Project[] = [
       { icon: WalletIcon, text: 'Cobros por efectivo, transferencia y tarjeta, más packs y gift cards' },
       { icon: ChartBarIcon, text: 'Caja diaria con cierres e ingresos por período, desde el panel principal' },
     ],
+  },
+  {
+    id: 'monaco',
+    title: 'Mónaco Eventos — Buscador de salones y proveedores',
+    description:
+      'Plataforma para organizar eventos en Tucumán: el cliente busca salones y proveedores por tipo de evento, fecha e invitados, compara precios y fechas libres, y pide su reserva en un minuto. Cada dueño de salón tiene su panel para responder solicitudes y manejar su calendario.',
+    images: [
+      {
+        src: monacoHome,
+        alt: 'Inicio de Mónaco Eventos con el buscador por tipo de evento, fecha e invitados',
+        frameLabel: 'https://monaco-eventos.vercel.app',
+      },
+      {
+        src: monacoSalones,
+        alt: 'Listado de salones de Mónaco Eventos con filtros, puntuación y próxima fecha libre',
+        frameLabel: 'Mónaco Eventos — salones',
+      },
+      {
+        src: monacoSalon,
+        alt: 'Ficha del Salón Mónaco con galería de fotos',
+        frameLabel: 'Mónaco Eventos — ficha del salón',
+      },
+      {
+        src: monacoPanel,
+        alt: 'Panel del dueño del salón con métricas, solicitudes y calendario',
+        frameLabel: 'Mónaco Eventos — panel del salón',
+      },
+    ],
+    highlights: [
+      { icon: MagnifyingGlassIcon, text: 'Búsqueda por tipo de evento, fecha, cantidad de invitados y precio' },
+      { icon: ArrowsLeftRightIcon, text: 'Comparación de hasta 3 salones lado a lado, más favoritos' },
+      { icon: CalendarCheckIcon, text: 'Fechas libres a la vista y presupuesto estimado según los invitados' },
+      { icon: WhatsappLogoIcon, text: 'Solicitud de reserva en un minuto, con respuesta del salón por WhatsApp' },
+      { icon: StorefrontIcon, text: 'Panel para cada salón: solicitudes, calendario y métricas de consultas' },
+    ],
+    link: { href: 'https://monaco-eventos.vercel.app', label: 'Ver sitio' },
   },
 ];
