@@ -3,10 +3,11 @@ import {
   ArrowUpRightIcon,
   CalendarBlankIcon,
   EnvelopeSimpleIcon,
+  IdentificationCardIcon,
   LinkedinLogoIcon,
   WhatsappLogoIcon,
 } from '@phosphor-icons/react';
-import { CALENDLY_URL, EMAIL, LINKEDIN_URL, WHATSAPP_URL } from '../data/contact';
+import { CALENDLY_URL, EMAIL, LINKEDIN_URL, PORTFOLIO_URL, WHATSAPP_URL } from '../data/contact';
 import { fadeUp, staggerParent } from '../lib/motion';
 import Reveal from './Reveal';
 import Eyebrow from './ui/Eyebrow';
@@ -92,6 +93,15 @@ export default function FinalCTA() {
                 >
                   <LinkedinLogoIcon size={15} weight="light" />
                   LinkedIn
+                </a>
+                <a
+                  href={PORTFOLIO_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 hover:text-accent transition-colors"
+                >
+                  <IdentificationCardIcon size={15} weight="light" />
+                  Mi CV
                 </a>
               </m.div>
             </m.div>

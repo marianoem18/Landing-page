@@ -1,6 +1,6 @@
 import { ArrowUpIcon } from '@phosphor-icons/react';
-import { CALENDLY_URL, EMAIL, LINKEDIN_URL, WHATSAPP_URL } from '../data/contact';
-import { contactLink, navLinks } from '../data/content';
+import { CALENDLY_URL, EMAIL, LINKEDIN_URL, PORTFOLIO_URL, WHATSAPP_URL } from '../data/contact';
+import { menuLinks } from '../data/content';
 import Monogram from './ui/Monogram';
 
 const contactLinks = [
@@ -8,6 +8,7 @@ const contactLinks = [
   { label: 'Agendar una reunión', href: CALENDLY_URL, external: true },
   { label: EMAIL, href: `mailto:${EMAIL}`, external: false },
   { label: 'LinkedIn', href: LINKEDIN_URL, external: true },
+  { label: 'Mi CV', href: PORTFOLIO_URL, external: true },
 ];
 
 const columnTitle = 'font-mono text-[11px] uppercase tracking-[0.14em] text-text-dim';
@@ -31,9 +32,13 @@ export default function Footer() {
           <nav aria-label="Secciones">
             <p className={columnTitle}>Secciones</p>
             <ul className="mt-4 flex flex-col gap-2.5">
-              {[...navLinks, contactLink].map((l) => (
+              {menuLinks.map((l) => (
                 <li key={l.id}>
-                  <a href={`#${l.id}`} className={columnLink}>
+                  <a
+                    href={l.href ?? `#${l.id}`}
+                    {...(l.external ? { target: '_blank', rel: 'noreferrer' } : {})}
+                    className={columnLink}
+                  >
                     {l.label}
                   </a>
                 </li>

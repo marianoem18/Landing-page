@@ -6,8 +6,14 @@ import {
   SparkleIcon,
   SquaresFourIcon,
 } from '@phosphor-icons/react';
+import { PORTFOLIO_URL } from './contact';
 
-export type NavLink = { id: string; label: string };
+export type NavLink = {
+  id: string;
+  label: string;
+  href?: string;
+  external?: boolean;
+};
 
 export const navLinks: NavLink[] = [
   { id: 'proyectos', label: 'Proyectos' },
@@ -15,7 +21,16 @@ export const navLinks: NavLink[] = [
   { id: 'faq', label: 'Preguntas' },
 ];
 
+export const cvLink: NavLink = {
+  id: 'cv',
+  label: 'Mi CV',
+  href: PORTFOLIO_URL,
+  external: true,
+};
+
 export const contactLink: NavLink = { id: 'contacto', label: 'Contacto' };
+
+export const menuLinks: NavLink[] = [...navLinks, cvLink, contactLink];
 
 /** What a system covers; rotates under the hero headline. */
 export const heroModules: string[] = [

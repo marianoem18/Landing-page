@@ -2,7 +2,7 @@ import { useEffect, useState, type MouseEvent } from 'react';
 import { AnimatePresence, m, useMotionValueEvent, useScroll } from 'framer-motion';
 import { useLenis } from 'lenis/react';
 import { ListIcon, XIcon, ArrowUpRightIcon } from '@phosphor-icons/react';
-import { contactLink, navLinks } from '../data/content';
+import { contactLink, cvLink, menuLinks, navLinks } from '../data/content';
 import { easeOutExpo, softSpring } from '../lib/motion';
 import Monogram from './ui/Monogram';
 
@@ -125,6 +125,16 @@ export default function Nav() {
           </ul>
 
           <a
+            href={cvLink.href}
+            target="_blank"
+            rel="noreferrer"
+            className="hidden md:inline-flex items-center gap-1 px-3 py-2 text-sm text-text-muted hover:text-text transition-colors"
+          >
+            {cvLink.label}
+            <ArrowUpRightIcon size={12} weight="bold" />
+          </a>
+
+          <a
             href="#contacto"
             className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-accent text-bg text-sm font-medium pl-4 pr-3 py-2 ml-1 hover:bg-accent-strong transition-[background-color,transform] active:scale-[0.97]"
           >
@@ -161,11 +171,13 @@ export default function Nav() {
               animate="show"
               variants={{ hidden: {}, show: { transition: { staggerChildren: 0.06, delayChildren: 0.15 } } }}
             >
-              {[...navLinks, contactLink].map((l, i) => (
+              {menuLinks.map((l, i) => (
                 <li key={l.id} className="overflow-hidden border-b border-border-soft">
                   <m.a
-                    href={`#${l.id}`}
-                    onClick={(e) => goTo(e, l.id)}
+                    href={l.href ?? `#${l.id}`}
+                    {...(l.external
+                      ? { target: '_blank', rel: 'noreferrer', onClick: () => setOpen(false) }
+                      : { onClick: (e: MouseEvent<HTMLAnchorElement>) => goTo(e, l.id) })}
                     variants={{ hidden: { y: '100%' }, show: { y: '0%', transition: { duration: 0.7, ease: easeOutExpo } } }}
                     className="flex items-baseline justify-between py-5 font-display text-4xl font-medium tracking-display"
                   >
