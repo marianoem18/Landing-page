@@ -27,6 +27,7 @@ Editá `src/data/contact.ts`:
 - `EMAIL` → email.
 - `LINKEDIN_URL` → perfil de LinkedIn.
 - `CALENDLY_URL` → link de Calendly o el que uses para agendar reuniones.
+- `PORTFOLIO_URL` → CV / portfolio (Mi CV).
 
 En `index.html`:
 
